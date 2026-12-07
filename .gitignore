@@ -24,4 +24,5 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
-*.swo
+*.swo.env
+.DS_Store
