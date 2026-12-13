@@ -2,6 +2,7 @@ import requests
 import os
 from dotenv import load_dotenv
 from datetime import date, timedelta
+import pandas as pd
 
 load_dotenv()
 
@@ -59,5 +60,7 @@ for d in dates:
             "airline": airline
         })
 
-
+# Converting the list of itineraries to a DataFrame
+df = pd.DataFrame(all_itineraries)
+print(df.head())
 print(f'\nNumber of flights found: {len(all_itineraries)}')
