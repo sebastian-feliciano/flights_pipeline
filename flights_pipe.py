@@ -9,6 +9,7 @@ load_dotenv()
 url = "https://serpapi.com/search"
 API_KEY = os.getenv("API_KEY")
 
+# payload for the request to SerpApi
 def get_flights_for_date(outbound_date):
     params = {
         "engine": "google_flights",
@@ -23,6 +24,7 @@ def get_flights_for_date(outbound_date):
     flights = r.json()
     return flights.get('best_flights') or flights.get('other_flights', [])
 
+# Getting flight data for date ranges
 def get_flights_dataframe():
     start_period = date(2027, 9, 1)
     end_period = date(2027, 9, 15)
@@ -30,6 +32,7 @@ def get_flights_dataframe():
 
     all_itineraries = []
 
+    # Loop through each date and get flight data
     for d in dates:
         itineraries = get_flights_for_date(d)
         if not itineraries:
@@ -54,8 +57,7 @@ def get_flights_dataframe():
 
     return pd.DataFrame(all_itineraries)
 
-# Optional: run it when you execute the file directly
-
+# Script output for testing purposes
 df = get_flights_dataframe()
 print(df.head())
 print(f"\nNumber of flights found: {len(df)}")
